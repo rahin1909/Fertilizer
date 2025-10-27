@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* County AgriTech Design System - Modern Agriculture Theme 
+All colors MUST be HSL for proper theming support.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 160 10% 15%;
+    
+    /* Agricultural Green Palette */
+    --primary: 140 60% 25%; /* Deep forest green */
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 140 80% 40%; /* Bright growth green */
+    
+    /* Orange Accent (from logo) */
+    --accent: 30 95% 55%; /* Vibrant orange */
+    --accent-foreground: 0 0% 98%;
+    --accent-glow: 30 100% 70%;
+    
+    /* Earth Tone Secondary */
+    --secondary: 25 40% 20%; /* Rich earth brown */
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Neutral System */
+    --muted: 140 15% 95%;
+    --muted-foreground: 160 10% 35%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 160 10% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 10% 15%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 140 20% 88%;
+    --input: 140 20% 88%;
+    --ring: 140 60% 25%;
+
+    --radius: 0.75rem;
+    
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.95), hsl(var(--secondary) / 0.9));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-card: 0 4px 20px -2px hsl(var(--primary) / 0.08);
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bouncy: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Sidebar (keeping minimal) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 160 10% 25%;
+    --sidebar-primary: 140 60% 25%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 140 15% 95%;
+    --sidebar-accent-foreground: 160 10% 25%;
+    --sidebar-border: 140 20% 88%;
+    --sidebar-ring: 140 60% 25%;
+  }
+
+  .dark {
+    --background: 160 15% 8%;
+    --foreground: 0 0% 95%;
+    
+    --primary: 140 70% 45%;
+    --primary-foreground: 160 15% 8%;
+    --primary-glow: 140 80% 50%;
+    
+    --accent: 30 95% 60%;
+    --accent-foreground: 160 15% 8%;
+    --accent-glow: 30 100% 75%;
+    
+    --secondary: 25 25% 25%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 160 10% 15%;
+    --muted-foreground: 0 0% 70%;
+    
+    --card: 160 15% 10%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 160 15% 10%;
+    --popover-foreground: 0 0% 95%;
+    
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 95%;
+    
+    --border: 160 10% 20%;
+    --input: 160 10% 20%;
+    --ring: 140 70% 45%;
+    
+    --sidebar-background: 160 15% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 140 70% 45%;
+    --sidebar-primary-foreground: 160 15% 8%;
+    --sidebar-accent: 160 10% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 160 10% 20%;
+    --sidebar-ring: 140 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+  
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .card-elegant {
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .card-elegant:hover {
+    box-shadow: var(--shadow-elegant);
+    transform: translateY(-2px);
+  }
+  
+  /* Button Glow Animation */
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-glow:hover::before {
+    left: 100%;
+  }
+  
+  /* Smooth Animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
